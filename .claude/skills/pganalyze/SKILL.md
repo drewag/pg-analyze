@@ -1,11 +1,11 @@
 ---
 name: pganalyze
-description: Investigate Postgres performance via the pganalyze GraphQL API. Use when the user asks about slow queries, query runtime breakdowns, missing or unused indexes, index advisor suggestions, or active pganalyze issues/alerts. Wraps the `pga` CLI at the repo root.
+description: Investigate Postgres performance via the pganalyze GraphQL API. Use when the user asks about slow queries, query runtime breakdowns, missing or unused indexes, index advisor suggestions, or active pganalyze issues/alerts. Wraps the `pga` CLI.
 ---
 
 # pganalyze investigations
 
-The `pga` CLI (at the repo root as `pga.py`, runnable via `uv run pga.py ...` or `./pga.py` once `uv` is on PATH) wraps pganalyze's public GraphQL API. Use it to pull data from pganalyze without opening the UI.
+The `pga` CLI wraps pganalyze's public GraphQL API. Use it to pull data from pganalyze without opening the UI. If `pga` isn't on PATH, fall back to `uv run /path/to/pga.py ...` in a clone of the repo.
 
 ## When to reach for this skill
 

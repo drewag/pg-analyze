@@ -12,12 +12,19 @@ Ships with a [Claude Code](https://claude.com/claude-code) skill in `.claude/ski
 
 ## Install
 
-Needs [`uv`](https://docs.astral.sh/uv/) (single-file script with inline deps).
+Needs [`uv`](https://docs.astral.sh/uv/) (single-file script with inline deps):
 
 ```sh
 brew install uv                      # or: curl -LsSf https://astral.sh/uv/install.sh | sh
-./pga.py --help                      # first run downloads deps
 ```
+
+Then one-liner installs the `pga` CLI to `~/.local/bin/pga` and the Claude Code skill to `~/.claude/skills/pganalyze/` (available in every project):
+
+```sh
+curl -LsSf https://raw.githubusercontent.com/drewag/pg-analyze/main/install.sh | bash
+```
+
+Or from a local clone: `./install.sh`. Override locations with `PGA_BIN_DIR` / `PGA_SKILL_DIR`.
 
 On first use, if no key is configured, `pga` will prompt for your pganalyze API key and save it to `~/.config/pga/config.toml` (chmod 600). You can also set it explicitly:
 
@@ -27,12 +34,6 @@ pga config clear-key                 # remove stored key
 ```
 
 Precedence: `PGANALYZE_API_KEY` env var (if set) overrides the config file. Create a key at https://app.pganalyze.com.
-
-Optional shim on PATH:
-
-```sh
-ln -s "$PWD/pga.py" ~/.local/bin/pga
-```
 
 ## First-time setup
 
@@ -78,7 +79,7 @@ Add `--json` to any command for machine-readable output.
 
 ## Claude Code skill
 
-`.claude/skills/pganalyze/SKILL.md` is auto-picked up by Claude Code in this repo. It documents trigger phrases, playbook recipes, and how to interpret the metrics.
+The installer drops `SKILL.md` into `~/.claude/skills/pganalyze/` so it's auto-picked up by Claude Code in every project. Inside this repo it also lives at `.claude/skills/pganalyze/SKILL.md`. It documents trigger phrases, playbook recipes, and how to interpret the metrics.
 
 ## Contributing
 
