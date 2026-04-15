@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# uv
+.uv-cache/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local config / secrets (defense in depth — config normally lives in ~/.config/pga/)
+config.toml
+.env
+.env.*
+
+# Claude Code local settings (keep .claude/skills/ tracked)
+.claude/settings.local.json
