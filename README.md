@@ -12,45 +12,33 @@ Ships with a [Claude Code](https://claude.com/claude-code) skill in `.claude/ski
 
 ## Install
 
-Needs [`uv`](https://docs.astral.sh/uv/) (single-file script with inline deps):
-
-```sh
-brew install uv                      # or: curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Then one-liner installs the `pga` CLI to `~/.local/bin/pga` and the Claude Code skill to `~/.claude/skills/pganalyze/` (available in every project):
-
 ```sh
 curl -LsSf https://raw.githubusercontent.com/drewag/pg-analyze/main/install.sh | bash
 ```
 
-Or from a local clone: `./install.sh`. Override locations with `PGA_BIN_DIR` / `PGA_SKILL_DIR`.
+Installs the `pga` CLI to `~/.local/bin/pga` and the Claude Code skill to `~/.claude/skills/pganalyze/`. Needs [`uv`](https://docs.astral.sh/uv/) (`brew install uv`) and `curl`.
 
-On first use, if no key is configured, `pga` will prompt for your pganalyze API key and save it to `~/.config/pga/config.toml` (chmod 600). You can also set it explicitly:
-
-```sh
-pga config set-key                   # prompts, stored in config
-pga config clear-key                 # remove stored key
-```
-
-Precedence: `PGANALYZE_API_KEY` env var (if set) overrides the config file. Create a key at https://app.pganalyze.com.
-
-## First-time setup
+Then:
 
 ```sh
-pga setup          # interactive: API key, org, default server (picked from a list), default db
-pga config show    # review
+pga setup
 ```
 
-Or set values individually:
+Interactively captures your API key, org, and default server/database. Grab a key from https://app.pganalyze.com. That's it — run any command below.
 
-```sh
-pga config set organization_slug <slug>
-pga config set server_id <humanId>
-pga config set database_id <databaseId>
-```
+### Install details
 
-Config lives at `~/.config/pga/config.toml` (chmod 600, includes the API key once stored).
+- Run `./install.sh` from a local clone instead of piping from curl.
+- Override install locations with `PGA_BIN_DIR` / `PGA_SKILL_DIR`.
+- Skill at `~/.claude/skills/pganalyze/` is auto-picked up by Claude Code in every project.
+
+### Config details
+
+- Config file: `~/.config/pga/config.toml` (chmod 600, includes the API key).
+- `pga config show` — review current values.
+- `pga config set <key> <value>` — change individual fields (`organization_slug`, `server_id`, `database_id`).
+- `pga config set-key` / `pga config clear-key` — manage just the API key.
+- `PGANALYZE_API_KEY` env var, if set, overrides the config file.
 
 ## Usage
 
